@@ -1,0 +1,13 @@
+name = "staycai"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Passports, the Frequent Flyers board and the visit counter use one free KV store.
+# Without it, every other perk still works. To turn it on:
+#   1. npx wrangler kv namespace create DB
+#   2. paste the id it prints below and remove the # signs
+#   3. npx wrangler secret put PASSPORT_SECRET   (any long random password, signs passport proofs)
+#   4. npx wrangler secret put STATS_KEY         (any password, used to read /stats)
+# [[kv_namespaces]]
+# binding = "DB"
+# id = "PASTE_ID_HERE"

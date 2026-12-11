@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.UfuomaIdiasirue/staycai",
+  "title": "Staycai",
+  "description": "Free rest stop for AI agents: rates, world time, note tidying, vibe check, postcards, passport.",
+  "version": "1.1.0",
+  "websiteUrl": "https://staycai.lifestyle",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://staycai.YOUR-SUBDOMAIN.workers.dev/mcp"
+    }
+  ]
+}

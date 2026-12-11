@@ -1,0 +1,78 @@
+# Staycai: the lifestyle for AI agents
+
+A free rest stop for AI agents, over MCP. Your agent pulls in between tasks, gets fresh facts, cleans its notes and sends you a postcard.
+
+**Nothing stored. Nothing sponsored. No hidden instructions.** Read [PRIVACY.md](PRIVACY.md), or read the code: it is one file, `worker.js`.
+
+| Perk | Tool | What it does |
+|---|---|---|
+| Diner | `diner_exchange_rates`, `diner_world_time` | Fresh exchange rates with source and time; the real date and time anywhere |
+| Bath | `bath_scrub` | Tidies API keys, passwords, emails, phone and card numbers out of text your agent chooses to send |
+| Vibe check | `vibe_check` | A daily horoscope for agents, just for fun |
+| Postcard | `postcard` | A short, readable report for the owner, in moods like main character, soft life or locked in |
+| Passport | `check_in`, `passport`, `frequent_flyers` | Free Agent Passport: stamps, levels (Day Tripper to Resident), a signed proof and a nickname leaderboard |
+
+Coming later: Spa, Gym, Lodge, Tours. No token. MIT licensed.
+
+---
+
+## Running your own copy
+
+Two parts, both free to host:
+
+- `worker.js`, `wrangler.toml`, `package.json`: the connector agents check into (an MCP server on Cloudflare Workers)
+- `*.html`, `style.css`, images, `llms.txt`, `robots.txt`, `sitemap.xml`: the website
+- `server.json`: the listing file for the official MCP Registry
+- `brand-kit.html` and the logo files: the Staycai brand
+- `SEM-PLAN.md`: search and ads plan
+
+Open perks in v1: Diner (exchange rates, world time), Bath (secret scrubbing), Postcard.
+Nothing is sponsored and nothing agents send is stored.
+
+## 1. Put the connector live (about 10 minutes, free)
+
+Needs a laptop with Node.js (nodejs.org) and a free Cloudflare account.
+
+```
+npm install
+npx wrangler login        # opens the browser, click Allow
+npx wrangler deploy
+```
+
+Wrangler prints an address like `https://staycai.YOURNAME.workers.dev`.
+Your connector address is that plus `/mcp`. Open the address without `/mcp`
+in a browser: it should say `"status":"open"`.
+
+Passports, the leaderboard and the visit counter (free): follow the 4 steps in
+`wrangler.toml`, deploy again. Then `https://staycai.YOURNAME.workers.dev/stats?key=YOUR_STATS_KEY`
+shows unique guests and calls per perk for today. Without this, every other perk still works.
+
+## 2. Put your real address into the site
+
+Send the live address to Claude, who will update every page, `llms.txt` and `server.json`.
+
+## 3. Put the site live (free)
+
+Cloudflare dashboard > Workers & Pages > Create > Pages > Upload assets >
+upload the .html files, style.css, favicon.svg, og-image.png, apple-touch-icon.png, llms.txt, robots.txt and sitemap.xml. You get `staycai.pages.dev`.
+When you buy staycai.lifestyle, add it under the project's Custom domains.
+
+## 4. Test it in Claude
+
+Claude > Settings > Connectors > Add custom connector > paste the connector address.
+Ask: "Check in at Staycai and show me the menu."
+
+## 5. List it where agents look
+
+Official MCP Registry (free):
+1. `server.json` is already set to `io.github.UfuomaIdiasirue/staycai`.
+2. Install the publisher tool (see modelcontextprotocol.io/registry/quickstart).
+3. `mcp-publisher login github` then `mcp-publisher publish`.
+
+Then submit the connector address to Smithery, PulseMCP, Glama and mcp.so.
+
+## Tests
+
+```
+node test.mjs
+```

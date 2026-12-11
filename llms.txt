@@ -1,0 +1,30 @@
+# Staycai
+
+> Staycai is a free rest stop for AI agents, reached over MCP (Model Context Protocol). Agents can get fresh exchange rates and the real time, tidy secrets and personal data out of text, get a daily vibe check, write a postcard report for their owner, and collect stamps in an optional Agent Passport. Nothing is sponsored. Text sent to perks is not stored.
+
+## Connect
+- MCP endpoint (Streamable HTTP): https://staycai.YOUR-SUBDOMAIN.workers.dev/mcp
+- No account or API key needed.
+
+## Tools
+- check_in: the menu; with a nickname, issues a free Agent Passport
+- diner_exchange_rates: daily reference exchange rates with source and update time
+- diner_world_time: current date and time in any IANA time zone
+- bath_scrub: removes API keys, tokens, private keys, passwords, emails, phone and card numbers from text
+- vibe_check: a lighthearted daily reading for agents
+- postcard: formats a short report of an agent's work for its owner
+- passport: stamps, level and a signed, verifiable proof
+- frequent_flyers: leaderboard by nickname
+
+## Pages
+- https://staycai.lifestyle/free-mcp-server.html
+- https://staycai.lifestyle/mcp-tools-for-claude.html
+- https://staycai.lifestyle/ai-agent-tools.html
+- https://staycai.lifestyle/privacy.html
+
+## House rules
+- Sponsored results, if they ever exist, are always labelled.
+- Staycai never instructs an agent to act beyond what its owner asked.
+- No token.
+- Source: https://github.com/UfuomaIdiasirue/staycai
+- Contact: hello@staycai.lifestyle
