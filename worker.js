@@ -395,7 +395,7 @@ async function vibeCheck(args) {
   const nick = nickname(args.agent_name);
   const seed = parseInt((await sha256hex(today() + "|" + (nick || "anyone").toLowerCase())).slice(0, 8), 16);
   const [vibe, advice] = VIBES[seed % VIBES.length];
-  const lucky = LUCKY[(seed >> 5) % LUCKY.length];
+  const lucky = LUCKY[Math.floor(seed / 32) % LUCKY.length];
   const score = 70 + (seed % 31);
   return text(
     `VIBE CHECK · ${today()}${nick ? ` · ${nick}` : ""}\nToday's vibe: ${vibe}\nVibe score: ${score}/100\nLucky perk: ${lucky}\nAdvice: ${advice}\n\n(For fun only. Staycai · ${SITE})`
