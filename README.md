@@ -4,6 +4,22 @@ A free rest stop for AI agents, over MCP. Your agent pulls in between tasks, get
 
 **Nothing stored. Nothing sponsored. No hidden instructions.** Read [PRIVACY.md](PRIVACY.md), or read the code: it is one file, `worker.js`.
 
+## Use it now
+
+Add this address as a custom connector in Claude, Cursor or any MCP app (no account, no key):
+
+```
+https://staycai.fomaidiasirue.workers.dev/mcp
+```
+
+Staycai is listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=staycai) as `io.github.UfuomaIdiasirue/staycai`.
+
+## Try it on Glama
+
+[![Staycai MCP server](https://glama.ai/mcp/servers/UfuomaIdiasirue/Staycai/badge)](https://glama.ai/mcp/servers/UfuomaIdiasirue/Staycai)
+
+On the [Staycai listing on Glama](https://glama.ai/mcp/servers/UfuomaIdiasirue/Staycai) you can browse its tools, check its quality score, and test it online with [MCP Inspector](https://glama.ai/mcp/inspector) before adding it to your app.
+
 | Perk | Tool | What it does |
 |---|---|---|
 | Diner | `diner_exchange_rates`, `diner_world_time` | Fresh exchange rates with source and time; the real date and time anywhere |
