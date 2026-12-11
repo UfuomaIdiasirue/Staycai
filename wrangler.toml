@@ -8,6 +8,6 @@ compatibility_date = "2026-12-01"
 #   2. paste the id it prints below and remove the # signs
 #   3. npx wrangler secret put PASSPORT_SECRET   (any long random password, signs passport proofs)
 #   4. npx wrangler secret put STATS_KEY         (any password, used to read /stats)
-# [[kv_namespaces]]
-# binding = "DB"
-# id = "PASTE_ID_HERE"
+[[kv_namespaces]]
+binding = "DB"
+id = "c1d232ab0f144a989d7997e058a1ed61"
