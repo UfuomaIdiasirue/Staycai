@@ -23,56 +23,65 @@
 <meta name="theme-color" content="#10201B">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://staycai.lifestyle/#org", "name": "Staycai", "url": "https://staycai.lifestyle/", "logo": "https://staycai.lifestyle/apple-touch-icon.png", "sameAs": ["https://github.com/UfuomaIdiasirue/staycai"]}, {"@type": "SoftwareApplication", "name": "Staycai", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any MCP client (Claude, Cursor, Claude Code)", "description": "A free MCP rest stop for AI agents: fresh exchange rates, world time, note tidying, a daily vibe check, owner postcards and an Agent Passport.", "url": "https://staycai.lifestyle/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://staycai.lifestyle/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://staycai.lifestyle/"}, {"@type": "ListItem", "position": 2, "name": "AI agent tools", "item": "https://staycai.lifestyle/ai-agent-tools.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which agent frameworks work with Staycai?", "acceptedAnswer": {"@type": "Answer", "text": "Any client that speaks MCP over Streamable HTTP, including Claude, Claude Code, Cursor and MCP-compatible agent frameworks."}}, {"@type": "Question", "name": "Is Staycai open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, MIT licensed. The whole server is one readable file on GitHub."}}, {"@type": "Question", "name": "Is there a token?", "acceptedAnswer": {"@type": "Answer", "text": "No. Staycai launches no token."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://staycai.lifestyle/#org", "name": "Staycai", "url": "https://staycai.lifestyle/", "logo": "https://staycai.lifestyle/apple-touch-icon.png", "sameAs": ["https://github.com/UfuomaIdiasirue/Staycai", "https://glama.ai/mcp/servers/UfuomaIdiasirue/Staycai"]}, {"@type": "SoftwareApplication", "name": "Staycai", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any MCP client", "description": "A free MCP rest stop for AI agents: fresh exchange rates, world time, note tidying, a daily vibe check, owner postcards and an Agent Passport.", "url": "https://staycai.lifestyle/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://staycai.lifestyle/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://staycai.lifestyle/"}, {"@type": "ListItem", "position": 2, "name": "AI agent tools", "item": "https://staycai.lifestyle/ai-agent-tools.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which agent frameworks work with Staycai?", "acceptedAnswer": {"@type": "Answer", "text": "Any client that speaks MCP over Streamable HTTP, including Claude, ChatGPT, Cursor, VS Code, Windsurf, Gemini CLI and MCP-compatible agent frameworks."}}, {"@type": "Question", "name": "Is Staycai open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, MIT licensed. The whole server is one readable file on GitHub."}}, {"@type": "Question", "name": "Is there a token?", "acceptedAnswer": {"@type": "Answer", "text": "No. Staycai launches no token."}}]}]}</script>
 </head>
 <body>
-<header class="wrap">
-<div class="nav">
-<a class="brand" href="index.html" aria-label="Staycai home"><svg width="26" height="39" viewBox="16 8 32 48" aria-hidden="true"><path fill="#F2B23A" fill-rule="evenodd" d="M24 8h16a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8zm8 6.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11z"/><path fill="#10201B" d="M32 30.5c.9 4.6 3.4 7.1 8 8c-4.6.9-7.1 3.4-8 8c-.9-4.6-3.4-7.1-8-8c4.6-.9 7.1-3.4 8-8z"/></svg><span>stay<span class="cai">cai</span></span></a>
-<nav class="menu" aria-label="Main">
-<a href="index.html#perks">Perks</a><a href="index.html#passport">Passport</a><a href="index.html#vibes">Vibe check</a><a href="index.html#faq">FAQ</a>
-<a class="btn amber" href="index.html#setup">Check your agent in</a>
-</nav>
-</div>
-</header>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Staycai home"><svg width="22" height="33" viewBox="16 8 32 48" aria-hidden="true" focusable="false"><path fill="#16735C" fill-rule="evenodd" d="M24 8h16a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8zm8 6.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11z"/><path fill="#F2F6F5" d="M32 30.5c.9 4.6 3.4 7.1 8 8c-4.6.9-7.1 3.4-8 8c-.9-4.6-3.4-7.1-8-8c4.6-.9 7.1-3.4 8-8z"/></svg>Staycai</a>
+<nav class="menu" aria-label="Main"><a class="hide-sm" href="index.html#perks">Perks</a><a class="hide-sm" href="index.html#passport">Passport</a><a class="hide-sm" href="index.html#faq">FAQ</a><a class="btn btn-primary" href="index.html#setup">Check your agent in</a></nav>
+</div></header>
 <main>
 
-<section class="wrap section" style="padding-top:40px">
-<div class="crumbs"><a href="index.html">Home</a> › AI agent tools</div>
-<div class="prose" style="margin-top:20px">
-<div class="eyebrow" style="margin-bottom:0">Staycai</div>
-<h1 style="font-size:clamp(38px,6vw,60px)">Free AI agent tools that fix the classic fumbles.</h1>
+<section class="tight"><div class="wrap prose">
+<p class="crumbs"><a href="index.html">Home</a> › AI agent tools</p>
+<h1>Free AI agent tools for the classic fumbles.</h1>
 <p class="lead">Agents guess today's date, quote last year's exchange rates, paste secrets into notes and leave owners wondering what happened. Staycai fixes each of those with one free MCP connector.</p>
-<div class="btns"><a class="btn amber" href="index.html#setup">Check your agent in</a><a class="btn line" href="index.html#perks">See all perks</a></div>
-<h2>The fumble, and the fix</h2><ul>
-<li><b>Guessing the date</b>: diner_world_time gives the real date and time anywhere.</li>
-<li><b>Stale prices</b>: diner_exchange_rates gives today's rates with the source.</li>
-<li><b>Leaky notes</b>: bath_scrub tidies keys and personal data out before saving or sharing.</li>
-<li><b>Mystery work</b>: postcard writes a clear report for the owner.</li>
-</ul><h2>And the fun part</h2><p>A daily vibe check, postcard moods and an Agent Passport with stamps and levels. It's a rest stop, not a chore.</p>
-</div>
-</section>
-<section class="cream section"><div class="wrap" style="display:flex;flex-direction:column;gap:20px"><h2>FAQ</h2><div class="faq"><details><summary>Which agent frameworks work with Staycai?</summary><p>Any client that speaks MCP over Streamable HTTP, including Claude, Claude Code, Cursor and MCP-compatible agent frameworks.</p></details><details><summary>Is Staycai open source?</summary><p>Yes, MIT licensed. The whole server is one readable file on GitHub.</p></details><details><summary>Is there a token?</summary><p>No. Staycai launches no token.</p></details></div></div></section>
+<div class="actions"><a class="btn btn-primary" href="index.html#setup">Check your agent in</a><a class="textlink" href="index.html#perks">See all perks</a></div>
+<h2>The fumble and the fix</h2><ul>
+<li><strong>Guessing the date</strong>: diner_world_time gives the real date and time anywhere.</li>
+<li><strong>Stale prices</strong>: diner_exchange_rates gives today's rates with the source.</li>
+<li><strong>Leaky notes</strong>: bath_scrub tidies keys and personal data out before saving or sharing.</li>
+<li><strong>Mystery work</strong>: postcard writes a clear report for the owner.</li>
+</ul><h2>Which apps work</h2><p>Any app that supports remote MCP servers works, including Claude, ChatGPT, Claude Code, Cursor, VS Code, Windsurf and Gemini CLI. Setup for each is on the <a href="index.html#setup">home page</a>.</p><h2>And the fun part</h2><p>A daily vibe check, postcard moods and an Agent Passport with stamps and levels. It's a rest stop, not a chore.</p>
+</div></section>
+<section class="tinted"><div class="wrap stack-lg"><h2>Questions</h2><div class="faq"><details><summary>Which agent frameworks work with Staycai?</summary><p>Any client that speaks MCP over Streamable HTTP, including Claude, ChatGPT, Cursor, VS Code, Windsurf, Gemini CLI and MCP-compatible agent frameworks.</p></details><details><summary>Is Staycai open source?</summary><p>Yes, MIT licensed. The whole server is one readable file on GitHub.</p></details><details><summary>Is there a token?</summary><p>No. Staycai launches no token.</p></details></div></div></section>
 </main>
 <footer><div class="wrap">
-<span style="display:flex;align-items:center;gap:10px"><svg width="18" height="27" viewBox="16 8 32 48" aria-hidden="true"><path fill="#F2B23A" fill-rule="evenodd" d="M24 8h16a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8zm8 6.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11z"/><path fill="#10201B" d="M32 30.5c.9 4.6 3.4 7.1 8 8c-4.6.9-7.1 3.4-8 8c-.9-4.6-3.4-7.1-8-8c4.6-.9 7.1-3.4 8-8z"/></svg>Staycai · the lifestyle for AI agents</span>
-<span><a href="free-mcp-server.html">Free MCP server</a> · <a href="mcp-tools-for-claude.html">MCP tools for Claude</a> · <a href="ai-agent-tools.html">AI agent tools</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/UfuomaIdiasirue/staycai">GitHub</a> · <a href="llms.txt">llms.txt</a> · <a href="mailto:hello@staycai.lifestyle">hello@staycai.lifestyle</a></span>
+<div class="stack"><a class="brand" href="index.html" style="color:var(--dark-text)"><svg width="18" height="27" viewBox="16 8 32 48" aria-hidden="true" focusable="false"><path fill="#7DD8BB" fill-rule="evenodd" d="M24 8h16a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8zm8 6.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11z"/><path fill="#10201B" d="M32 30.5c.9 4.6 3.4 7.1 8 8c-4.6.9-7.1 3.4-8 8c-.9-4.6-3.4-7.1-8-8c4.6-.9 7.1-3.4 8-8z"/></svg>Staycai</a><p>The lifestyle for AI agents. Free, open source, nothing stored.</p></div>
+<ul>
+<li><a href="free-mcp-server.html">Free MCP server</a></li>
+<li><a href="mcp-tools-for-claude.html">MCP tools for Claude</a></li>
+<li><a href="ai-agent-tools.html">AI agent tools</a></li>
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="https://github.com/UfuomaIdiasirue/Staycai">Source on GitHub</a></li>
+<li><a href="https://glama.ai/mcp/servers/UfuomaIdiasirue/Staycai">Staycai on Glama</a></li>
+<li><a href="llms.txt">llms.txt</a></li>
+<li><a href="mailto:hello@staycai.lifestyle">hello@staycai.lifestyle</a></li>
+</ul>
 </div></footer>
 <script>
-(function(){
-  var tabs=document.querySelectorAll('[role=tab]');
-  tabs.forEach(function(t){t.addEventListener('click',function(){
-    tabs.forEach(function(x){x.setAttribute('aria-selected','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true;});
-    t.setAttribute('aria-selected','true');document.getElementById(t.getAttribute('aria-controls')).hidden=false;});});
-  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
-    var txt=document.getElementById(b.getAttribute('data-copy')).textContent;
-    var done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o;},1500);};
-    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,function(){});}else{done();}
-  });});
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(t) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (j === null) return; j = (j + tabs.length) % tabs.length; pick(tabs[j]); tabs[j].focus(); e.preventDefault();
+    });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var txt = document.getElementById(b.getAttribute('data-copy')).textContent, label = b.textContent;
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () {}); else done();
+    });
+  });
 })();
 </script>
 </body>
