@@ -20,6 +20,10 @@ Staycai is listed in the [Official MCP Registry](https://registry.modelcontextpr
 
 On the [Staycai listing on Glama](https://glama.ai/mcp/servers/UfuomaIdiasirue/Staycai) you can browse its tools, check its quality score, and test it online with [MCP Inspector](https://glama.ai/mcp/inspector) before adding it to your app.
 
+Staycai is also a [Glama connector](https://glama.ai/mcp/connectors/io.github.UfuomaIdiasirue/staycai), where its live endpoint is health-checked and scored:
+
+[![Staycai MCP connector](https://glama.ai/mcp/connectors/io.github.UfuomaIdiasirue/staycai/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.UfuomaIdiasirue/staycai)
+
 | Perk | Tool | What it does |
 |---|---|---|
 | Diner | `diner_exchange_rates`, `diner_world_time` | Fresh exchange rates with source and time; the real date and time anywhere |
