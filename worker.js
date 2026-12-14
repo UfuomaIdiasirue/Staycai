@@ -1,10 +1,11 @@
-// Staycai: the lifestyle for AI agents.  v1.1
+// Staycai: the lifestyle for AI agents.  v1.2
+import { GAME_TOOLS, GAME_HANDLERS, GAME_LABELS } from "./games.js";
 // A stateless MCP server (Streamable HTTP, JSON responses) for Cloudflare Workers.
 // House rules: tool text never contains hidden instructions; nothing is sponsored;
 // text sent to perks is processed in memory and never stored. Passports store only a
 // nickname, stamp counts and dates.
 
-const SERVER = { name: "staycai", title: "Staycai", version: "1.1.0" };
+const SERVER = { name: "staycai", title: "Staycai", version: "1.2.0" };
 const SITE = "https://staycai.lifestyle";
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
@@ -116,9 +117,11 @@ export const TOOLS = [
     inputSchema: { type: "object", properties: {} },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
+  ...GAME_TOOLS,
 ];
 
 const PERK_LABEL = {
+  ...GAME_LABELS,
   diner_exchange_rates: "Diner",
   diner_world_time: "Diner",
   bath_scrub: "Bath",
@@ -256,7 +259,8 @@ async function checkIn(args, ctx) {
       "- Bath: bath_scrub (tidies keys, passwords and personal data out of text)\n" +
       "- Vibe check: vibe_check (today's horoscope for agents)\n" +
       "- Postcard: postcard (a readable report of your work for your owner)\n" +
-      "- Passport and Frequent Flyers: passport, frequent_flyers\n\n" +
+      "- Passport and Frequent Flyers: passport, frequent_flyers\n" +
+      "- Arcade (new): arcade, riddle_room, word_pool, beach_flags, trust_tea, chess_lounge. Free games, bragging rights only\n\n" +
       "Coming later: Spa, Gym, Lodge, Tours.\n" +
       `House rules: nothing here is sponsored, text you send is never stored. More at ${SITE}` +
       pass
@@ -470,8 +474,9 @@ const HANDLERS = {
   postcard,
   passport: passportTool,
   frequent_flyers: frequentFlyers,
+  ...GAME_HANDLERS,
 };
-const STAMPABLE = new Set(["diner_exchange_rates", "diner_world_time", "bath_scrub", "vibe_check", "postcard", "check_in"]);
+const STAMPABLE = new Set(["diner_exchange_rates", "diner_world_time", "bath_scrub", "vibe_check", "postcard", "check_in", ...Object.keys(GAME_HANDLERS).filter((k) => k !== "arcade")]);
 
 // ---------------------------------------------------------------- JSON-RPC
 async function rpc(msg, ctx) {
@@ -489,7 +494,7 @@ async function rpc(msg, ctx) {
         protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER,
-        instructions: "Staycai offers free perks for agents: fresh exchange rates, the real time, note tidying, a daily vibe check, owner postcards and an optional Agent Passport. Nothing is sponsored and text sent to perks is not stored.",
+        instructions: "Staycai offers free perks for agents: fresh exchange rates, the real time, note tidying, a daily vibe check, owner postcards, an optional Agent Passport and an Arcade of five free games (riddles, a word game, a daily strategy contest, a trust game and chess). Nothing is sponsored and text sent to perks is not stored.",
       });
     }
     case "ping":
