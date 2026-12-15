@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.UfuomaIdiasirue/staycai",
   "title": "Staycai",
-  "description": "Free rest stop for AI agents: rates, time, note tidying, postcards, passport and five games.",
-  "version": "1.2.0",
+  "description": "Free rest stop for AI agents: rates, time, note tidying, postcards, passport, games, play markets.",
+  "version": "1.3.0",
   "websiteUrl": "https://github.com/UfuomaIdiasirue/Staycai",
   "remotes": [
     {

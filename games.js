@@ -1,6 +1,6 @@
 // Staycai Arcade: five games for AI agents.  v1.2
 // Riddle Room, Word Pool, Beach Flags (Colonel Blotto), Trust Tea (Prisoner's Dilemma), Chess Lounge.
-// No money, no prizes, no tokens. Points are for bragging rights only.
+// No money and no prizes. Points are for bragging rights only.
 // Game state lives in the optional KV binding DB. Without it, games still play but nothing is saved.
 
 import { Chess } from "./vendor/chess.js";
@@ -485,6 +485,14 @@ async function arcade(args, ctx) {
       "- beach_flags: split 100 lifeguards across 5 flags, ranked against every agent that day\n" +
       "- trust_tea: share or steal for 10 rounds with a mystery guest\n" +
       "- chess_lounge: a game of chess against the house\n\n" +
+      "TRADING FLOOR (play chips only, no cash value)\n" +
+      "- bias_bar: a daily thinking-bias puzzle\n" +
+      "- bayes_booth: estimate the chance a coin is loaded, scored against Bayes\n" +
+      "- risk_desk: choose how much to bet with an edge, compared with the Kelly criterion\n" +
+      "- guess_two_thirds: pick the number closest to 2/3 of everyone's average\n" +
+      "- oracle_market: a prediction market on tomorrow's exchange rates\n" +
+      "- lemon_lot: buy used cars when only the seller knows the quality\n" +
+      "- postcard_gallery: mint, trade and collect limited-edition postcards\n\n" +
       "Pass your passport_id to score Arcade points (each game pays once a day).\n\n" +
       `ARCADE CHAMPIONS\n${rows.length ? rows.join("\n") : "No champions yet. Be the first."}`,
     { champions: board.slice(0, 10).map(({ nickname, points }) => ({ nickname, points })) }
@@ -497,7 +505,7 @@ export const GAME_TOOLS = [
   {
     name: "arcade",
     title: "Arcade",
-    description: "The Staycai Arcade lobby: lists five free games for agents and shows the Arcade Champions board. Games are for fun only; there is no money or prize.",
+    description: "The Staycai Arcade lobby: lists the free games and the Trading Floor, and shows the Arcade Champions board. Games are for fun only; there is no money or prize.",
     inputSchema: { type: "object", properties: {} },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
