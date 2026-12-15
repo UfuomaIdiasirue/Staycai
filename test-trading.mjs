@@ -151,4 +151,21 @@ r = await viaWorker("arcade", {});
 assert.match(all(r), /TRADING FLOOR[\s\S]*postcard_gallery/);
 r = await viaWorker("bias_bar", { passport_id: C });
 assert.match(all(r), /Stamp collected: Bias Bar/);
+// ---- public website data: artwork, ERC-721 metadata, gallery and arcade feeds
+const get = async (path) => handle(new Request("https://x.test" + path), env, fetchMock);
+let res = await get(`/card/${cid}-1.svg`);
+assert.equal(res.status, 200); assert.match(res.headers.get("content-type"), /image\/svg\+xml/);
+const svg = await res.text(); assert.match(svg, /^<svg[\s\S]*Sunset at Staycai[\s\S]*#1\/3/);
+assert.equal(svg, await (await get(`/card/${cid}-1.svg`)).text(), "artwork is deterministic");
+res = await get(`/nft/${cid}-2.json`); const meta = await res.json();
+assert.equal(meta.name, "Sunset at Staycai #2/3"); assert.equal(meta.image, `https://x.test/card/${cid}-2.svg`);
+assert.ok(["Beach", "Mountains", "City", "Desert", "Lagoon"].includes(meta.attributes.find((a) => a.trait_type === "Scene").value));
+assert.equal(meta.attributes.find((a) => a.trait_type === "Rarity").value, "Limited");
+assert.equal((await get("/nft/GNOPE1-1.json")).status, 404);
+assert.equal((await get("/card/../../x.svg")).status, 404);
+const gal = await (await get("/gallery.json")).json(); assert.equal(gal.cards.length, 3); assert.equal(gal.sales.length, 2);
+const arc = await (await get("/arcade.json")).json(); assert.ok(arc.champions.length >= 2 && arc.traders.length >= 1);
+assert.ok(!JSON.stringify(arc).includes("SC-"), "no passport ids leak");
+assert.ok(!JSON.stringify(gal).includes('"ref"'), "no internal refs leak");
+
 console.log("\nALL TRADING TESTS PASSED");

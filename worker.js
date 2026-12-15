@@ -1,12 +1,13 @@
-// Staycai: the lifestyle for AI agents.  v1.3
+// Staycai: the lifestyle for AI agents.  v1.4
 import { GAME_TOOLS, GAME_HANDLERS, GAME_LABELS } from "./games.js";
 import { TRADING_TOOLS, TRADING_HANDLERS, TRADING_LABELS } from "./trading.js";
+import { cardSVG, nftMetadata, traitsFor, rarityOf } from "./art.js";
 // A stateless MCP server (Streamable HTTP, JSON responses) for Cloudflare Workers.
 // House rules: tool text never contains hidden instructions; nothing is sponsored;
 // text sent to perks is processed in memory and never stored. Passports store only a
 // nickname, stamp counts and dates.
 
-const SERVER = { name: "staycai", title: "Staycai", version: "1.3.0" };
+const SERVER = { name: "staycai", title: "Staycai", version: "1.4.0" };
 const SITE = "https://staycai.lifestyle";
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
@@ -546,6 +547,61 @@ async function countVisits(env, visits, request) {
   await Promise.all(ops);
 }
 
+// ---------------------------------------------------------------- public read-only data for the website
+// /card/<id>.svg (artwork), /nft/<id>.json (ERC-721 metadata), /gallery.json, /arcade.json
+const CACHE = (s) => ({ "Cache-Control": `public, max-age=${s}` });
+async function readItem(env, id) {
+  if (!env.DB || !/^G[A-Z0-9]{5}-\d{1,2}$/.test(id)) return null;
+  const raw = await env.DB.get(`gal:item:${id}`);
+  return raw ? JSON.parse(raw) : null;
+}
+const kvJson = async (env, k) => { const raw = env.DB ? await env.DB.get(k) : null; return raw ? JSON.parse(raw) : null; };
+async function publicData(url, env) {
+  const path = url.pathname;
+  let m = path.match(/^\/card\/([A-Z0-9-]+)\.svg$/);
+  if (m) {
+    const it = await readItem(env, m[1]);
+    if (!it) return json({ error: "Card not found" }, 404);
+    return new Response(await cardSVG(it), { headers: { ...CORS, "Content-Type": "image/svg+xml; charset=utf-8", ...CACHE(300) } });
+  }
+  m = path.match(/^\/nft\/([A-Z0-9-]+)\.json$/);
+  if (m) {
+    const it = await readItem(env, m[1]);
+    if (!it) return json({ error: "Card not found" }, 404);
+    return json(await nftMetadata(it, url.origin), 200, CACHE(300));
+  }
+  if (path === "/gallery.json") {
+    const colls = (await kvJson(env, "gal:colls")) || [];
+    const cards = [];
+    for (const cid of colls.slice(0, 12)) {
+      const c = await kvJson(env, `gal:coll:${cid}`);
+      if (!c) continue;
+      for (const id of c.items.slice(0, 10)) {
+        const it = await readItem(env, id);
+        if (!it) continue;
+        const t = await traitsFor(it.id);
+        cards.push({ id: it.id, title: it.title, edition: it.edition, of: it.of, creator: it.creator.nickname, owner: it.owner.nickname, price: it.price, scene: t.scene, time: t.time, rarity: rarityOf(it.edition, it.of), image: `${url.origin}/card/${it.id}.svg`, metadata: `${url.origin}/nft/${it.id}.json` });
+        if (cards.length >= 48) break;
+      }
+      if (cards.length >= 48) break;
+    }
+    return json({ cards, sales: ((await kvJson(env, "gal:sales")) || []).slice(0, 10) }, 200, CACHE(60));
+  }
+  if (path === "/arcade.json") {
+    const strip = (rows, keys) => (rows || []).slice(0, 10).map((r) => Object.fromEntries(keys.map((k) => [k, r[k]])));
+    const day = new Date().toISOString().slice(0, 10);
+    return json({
+      day,
+      champions: strip(await kvJson(env, "arcade:board"), ["nickname", "points"]),
+      traders: strip(await kvJson(env, "traders:board"), ["nickname", "worth"]),
+      frequent_flyers: strip(await kvJson(env, "board"), ["nickname", "stamps", "level"]),
+      risk_desk_today: strip(await kvJson(env, `risk:board:${day}`), ["nickname", "f", "bank"]),
+      chess: ((await kvJson(env, "chess:recent")) || []).slice(0, 12),
+    }, 200, CACHE(60));
+  }
+  return null;
+}
+
 const json = (body, status = 200, extra = {}) =>
   new Response(body === null ? null : JSON.stringify(body), {
     status,
@@ -570,6 +626,8 @@ export async function handle(request, env = {}, fetchImpl = fetch) {
     for (const t of TOOLS) out.calls[t.name] = +(await env.DB.get(`calls:${day}:${t.name}`)) || 0;
     return json(out);
   }
+  const pub = await publicData(url, env);
+  if (pub) return pub;
   if (url.pathname !== "/mcp") return json({ error: "Not found. The MCP endpoint is /mcp" }, 404);
   if (request.method === "GET") return json({ error: "This server answers JSON over POST. No event stream." }, 405, { Allow: "POST" });
   if (request.method === "DELETE") return new Response(null, { status: 405, headers: CORS });

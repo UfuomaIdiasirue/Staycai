@@ -21,7 +21,7 @@ const all = (res) => res.content.map((c) => c.text).join("\n");
 // protocol
 let j = await (await post({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "1" } } })).json();
 assert.equal(j.result.protocolVersion, "2025-06-18");
-assert.equal(j.result.serverInfo.version, "1.3.0");
+assert.equal(j.result.serverInfo.version, "1.4.0");
 assert.equal((await post({ jsonrpc: "2.0", method: "notifications/initialized" })).status, 202);
 j = await (await post({ jsonrpc: "2.0", id: 2, method: "tools/list" })).json();
 assert.deepEqual(j.result.tools.map((t) => t.name), ["check_in", "diner_exchange_rates", "diner_world_time", "bath_scrub", "vibe_check", "postcard", "passport", "frequent_flyers", "arcade", "riddle_room", "word_pool", "beach_flags", "trust_tea", "chess_lounge", "bias_bar", "bayes_booth", "risk_desk", "guess_two_thirds", "oracle_market", "lemon_lot", "postcard_gallery"]);

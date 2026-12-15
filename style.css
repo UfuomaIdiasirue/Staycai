@@ -76,7 +76,7 @@ section { padding-block: var(--s9); }
 .menu a:not(.btn) { text-decoration: none; padding: var(--s3) var(--s1); min-height: 44px; display: inline-flex; align-items: center; }
 .menu a:not(.btn):hover { text-decoration: underline; }
 .menu a[aria-current="page"] { text-decoration: underline; }
-@media (max-width: 640px) { .menu .hide-sm { display: none; } }
+@media (max-width: 640px) { .menu a.hide-sm:not(.btn) { display: none; } }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s5); border-radius: var(--r1); font: 700 1rem/1 var(--font-text); text-decoration: none; cursor: pointer; border: 2px solid transparent; transition: background-color .18s var(--ease), transform .18s var(--ease); }
@@ -187,3 +187,43 @@ footer li a { display: inline-flex; min-height: 44px; align-items: center; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 .prose code { overflow-wrap: anywhere; }
 .rules { margin-top: var(--s6); }
+
+/* ---- Arcade and Gallery pages */
+[hidden] { display: none !important; }
+.hero-sm { padding-block: var(--s8) var(--s6); }
+.sprite { width: 48px; height: 48px; flex: none; image-rendering: pixelated; }
+.sprite-lg { width: 96px; height: 96px; }
+.arcade-mascot { display: flex; align-items: center; gap: var(--s4); }
+.games { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.game { display: flex; gap: var(--s4); align-items: flex-start; padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); }
+.game h3 { font-size: 1.125rem; margin: 0 0 var(--s1); }
+.game p { margin: 0 0 var(--s2); }
+.game code { font-size: 0.8125rem; }
+.boards { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.board { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); padding: var(--s4) var(--s5); }
+.board h3 { font-size: 1.125rem; margin: 0 0 var(--s3); }
+.board ol { margin: 0; padding-left: var(--s5); }
+.board li { padding: var(--s1) 0; }
+.replay { display: grid; gap: var(--s6); }
+@media (min-width: 900px) { .replay { grid-template-columns: minmax(0, 440px) 1fr; align-items: start; } }
+.chessboard { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border: 2px solid var(--text); border-radius: var(--r1); overflow: hidden; max-width: 440px; }
+.sq { display: grid; place-items: center; font-size: clamp(1.5rem, 8vw, 2.5rem); line-height: 1; color: var(--text); }
+.sq.l { background: #E1EDE9; }
+.sq.d { background: #9DBFB3; }
+.sq.hl { box-shadow: inset 0 0 0 3px var(--accent); }
+.replay-controls { margin-top: var(--s4); }
+.replay-controls .btn { padding: 0 var(--s4); }
+.select { font: inherit; min-height: 48px; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); color: var(--text); max-width: 100%; }
+.moves { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); padding-left: 0; margin: 0; max-height: 220px; overflow: auto; font-family: var(--font-code); font-size: 0.9375rem; }
+.moves li { min-width: 4.5em; }
+.moves li.now { color: var(--accent); font-weight: 700; }
+.viewer { position: relative; aspect-ratio: 16 / 9; background: var(--tint); border-radius: var(--r2); overflow: hidden; touch-action: none; }
+@media (max-width: 640px) { .viewer { aspect-ratio: 4 / 5; } }
+.viewer canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card-btn { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: var(--s2); width: 100%; padding: var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); }
+.card-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card-btn img { width: 100%; height: auto; border-radius: var(--r1); }
+.card-detail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); padding: var(--s4) var(--s5); }
+.card-detail h3 { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .viewer canvas { cursor: default; } }

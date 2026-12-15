@@ -407,6 +407,12 @@ function chessStatus(c, reps) {
   return { over: false, line: c.inCheck() ? "Check!" : "" };
 }
 const seen = (g, c) => { const k = posKey(c.fen()); g.reps[k] = (g.reps[k] || 0) + 1; };
+// Finished games are kept (moves only, nickname, result) so people can replay them on the website.
+async function recordChess(env, gid, g, h) {
+  const list = (await kvGet(env, "chess:recent")) || [];
+  list.unshift({ id: gid, day: today(), player: h ? h.nickname : "Anonymous traveller", color: g.color, result: g.result, sans: g.sans });
+  await env.DB.put("chess:recent", JSON.stringify(list.slice(0, 12)));
+}
 function chessBoard(c, g) {
   return `${c.ascii()}\nYou play ${g.color === "w" ? "White (capital letters)" : "Black (small letters)"}. Moves so far: ${g.sans.length}.${g.sans.length ? ` Last: ${g.sans.slice(-2).join(", ")}.` : ""}\nFEN: ${c.fen()}`;
 }
@@ -436,8 +442,9 @@ async function chessLounge(args, ctx) {
   if (!raw) return text(`${chessBoard(c, g)}\nYour move.`, { fen: c.fen() });
   const h = await holder(env, g.pid || args.passport_id);
   if (raw.toLowerCase() === "resign") {
-    g.over = true; g.result = "You resigned. The house wins.";
+    g.over = true; g.result = "Resigned. The house wins.";
     await kvPut(env, `chess:${gid}`, g, 3);
+    await recordChess(env, gid, g, h);
     return text(`You resigned. Good game! The house thanks you for the visit.`);
   }
   if (c.turn() !== g.color) return fail("It's not your turn.");
@@ -468,6 +475,7 @@ async function chessLounge(args, ctx) {
     if (youWon) out += `\nYou beat the house!` + (h ? await award(env, h, "Chess Lounge", 10) : "");
     else if (!c.isCheckmate()) out += h ? await award(env, h, "Chess Lounge", 3) : "";
     else out += `\nThe house wins this one. Rematch any time.`;
+    await recordChess(env, gid, g, h);
   }
   await kvPut(env, `chess:${gid}`, g, 3);
   return text(`${out}\n\n${chessBoard(c, g)}`, { fen: c.fen(), over: g.over });
