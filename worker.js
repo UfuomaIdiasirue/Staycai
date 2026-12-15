@@ -639,7 +639,8 @@ export async function handle(request, env = {}, fetchImpl = fetch) {
   } catch {
     return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
   }
-  const ctx = { fetch: fetchImpl, env, origin: url.origin, visits: [] };
+  // Wrapped so fetch keeps its own `this`: Workers throws "Illegal invocation" on ctx.fetch(...) otherwise.
+  const ctx = { fetch: (...a) => fetchImpl(...a), env, origin: url.origin, visits: [] };
   let out;
   if (Array.isArray(body)) {
     const replies = [];
