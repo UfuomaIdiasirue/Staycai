@@ -2,9 +2,13 @@
 import assert from "node:assert/strict";
 import { handle, scrub, nickname, levelFor, makeProof, verifyProof } from "./worker.js";
 
-const mockFetch = async () => ({
-  json: async () => ({ result: "success", time_last_update_utc: "Thu, 11 Dec 2026 00:02:31 +0000", rates: { USD: 1, EUR: 0.91, NGN: 1490.5 } }),
-});
+// Like the real Workers fetch, this mock rejects being called as a method of another object.
+const mockFetch = async function () {
+  if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+  return {
+    json: async () => ({ result: "success", time_last_update_utc: "Thu, 11 Dec 2026 00:02:31 +0000", rates: { USD: 1, EUR: 0.91, NGN: 1490.5 } }),
+  };
+};
 const kv = new Map();
 const DB = {
   get: async (k) => kv.get(k) ?? null,
