@@ -5,9 +5,9 @@ import { cardSVG, nftMetadata, traitsFor, rarityOf } from "./art.js";
 import { createRegistry } from "./sdk/index.js";
 import { COMMUNITY_PERKS } from "./extensions/index.js";
 // A stateless MCP server (Streamable HTTP, JSON responses) for Cloudflare Workers.
-// House rules: tool text never contains hidden instructions; nothing is sponsored;
-// text sent to perks is processed in memory and never stored. Passports store only a
-// nickname, stamp counts and dates.
+// House rules: tool descriptions contain no hidden instructions and placement is not sponsored.
+// Submitted text is processed to produce replies. Configured deployments may store
+// passport, game, gallery and operational metadata as described in PRIVACY.md.
 
 const SERVER = { name: "staycai", title: "Staycai", version: "1.4.0" };
 const SITE = "https://staycai.lifestyle";
