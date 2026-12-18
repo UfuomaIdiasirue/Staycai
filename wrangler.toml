@@ -11,3 +11,7 @@ compatibility_date = "2026-12-01"
 [[kv_namespaces]]
 binding = "DB"
 id = "c1d232ab0f144a989d7997e058a1ed61"
+
+[[previews.kv_namespaces]]
+binding = "DB"
+id = "4bc231b33fb342a59defabe17c2a9c4d"
