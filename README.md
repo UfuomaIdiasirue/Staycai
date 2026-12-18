@@ -16,6 +16,7 @@ Staycai is built in the open. Start here:
 - [Security policy](SECURITY.md)
 - [Support](SUPPORT.md)
 - [Perk SDK (experimental)](sdk/README.md)
+- [Directory submission kit](DIRECTORY_SUBMISSIONS.md)
 
 The Worker now uses a shared Perk Registry for built-in and community perks. Community modules must be statically imported, reviewed and included in the deployed source. Staycai does not download or execute remote third-party code dynamically. See the [extension architecture](extensions/README.md) and [experimental SDK](sdk/README.md).
 
