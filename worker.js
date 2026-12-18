@@ -2,10 +2,12 @@
 import { GAME_TOOLS, GAME_HANDLERS, GAME_LABELS } from "./games.js";
 import { TRADING_TOOLS, TRADING_HANDLERS, TRADING_LABELS } from "./trading.js";
 import { cardSVG, nftMetadata, traitsFor, rarityOf } from "./art.js";
+import { createRegistry } from "./sdk/index.js";
+import { COMMUNITY_PERKS } from "./extensions/index.js";
 // A stateless MCP server (Streamable HTTP, JSON responses) for Cloudflare Workers.
-// House rules: tool text never contains hidden instructions; nothing is sponsored;
-// text sent to perks is processed in memory and never stored. Passports store only a
-// nickname, stamp counts and dates.
+// House rules: tool descriptions contain no hidden instructions and placement is not sponsored.
+// Submitted text is processed to produce replies. Configured deployments may store
+// passport, game, gallery and operational metadata as described in PRIVACY.md.
 
 const SERVER = { name: "staycai", title: "Staycai", version: "1.4.0" };
 const SITE = "https://staycai.lifestyle";
@@ -482,6 +484,43 @@ const HANDLERS = {
   ...GAME_HANDLERS,
   ...TRADING_HANDLERS,
 };
+const GAME_TOOL_NAMES = new Set(GAME_TOOLS.map((tool) => tool.name));
+const TRADING_TOOL_NAMES = new Set(TRADING_TOOLS.map((tool) => tool.name));
+const withHandler = (descriptor) => {
+  const handler = HANDLERS[descriptor.name];
+  if (typeof handler !== "function") throw new TypeError(`No handler registered for ${descriptor.name}`);
+  return { ...descriptor, handler };
+};
+
+// Built-in and community perks use the same registration and dispatch contract.
+// Community modules are statically imported and reviewed before deployment.
+const BUILTIN_PERKS = [
+  {
+    id: "staycai_core",
+    name: "Staycai Core",
+    version: "1.4.0",
+    description: "Core utilities, identity and agent experience tools.",
+    tools: TOOLS.filter((tool) => !GAME_TOOL_NAMES.has(tool.name) && !TRADING_TOOL_NAMES.has(tool.name)).map(withHandler),
+  },
+  {
+    id: "staycai_arcade",
+    name: "Staycai Arcade",
+    version: "1.4.0",
+    description: "Games and interactive experiences for agents.",
+    tools: GAME_TOOLS.map(withHandler),
+  },
+  {
+    id: "staycai_trading_floor",
+    name: "Staycai Trading Floor",
+    version: "1.4.0",
+    description: "Play-chip experiences about probability, markets and decision-making.",
+    tools: TRADING_TOOLS.map(withHandler),
+  },
+];
+
+export const PERK_REGISTRY = createRegistry([...BUILTIN_PERKS, ...COMMUNITY_PERKS]);
+export const REGISTERED_TOOLS = PERK_REGISTRY.listTools();
+
 const STAMPABLE = new Set(["diner_exchange_rates", "diner_world_time", "bath_scrub", "vibe_check", "postcard", "check_in", ...Object.keys(GAME_HANDLERS).filter((k) => k !== "arcade"), ...Object.keys(TRADING_HANDLERS)]);
 
 // ---------------------------------------------------------------- JSON-RPC
@@ -500,19 +539,18 @@ async function rpc(msg, ctx) {
         protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER,
-        instructions: "Staycai offers free perks for agents: fresh exchange rates, the real time, note tidying, a daily vibe check, owner postcards, an optional Agent Passport and an Arcade of five free games (riddles, a word game, a daily strategy contest, a trust game and chess) and a Trading Floor of play-chip games about probability, risk, prediction markets, game theory and collectibles. Nothing is sponsored and text sent to perks is not stored.",
+        instructions: "Staycai offers free MCP perks for agents. Its tools are registered through a versioned local extension registry. Submitted tool text is processed to produce replies; configured deployments may store passport, game, gallery and operational metadata as described in the project privacy policy. Community extensions are statically imported, reviewed source modules, not remotely downloaded code.",
       });
     }
     case "ping":
       return ok({});
     case "tools/list":
-      return ok({ tools: TOOLS });
+      return ok({ tools: REGISTERED_TOOLS });
     case "tools/call": {
-      const h = HANDLERS[params.name];
-      if (!h) return err(-32602, `Unknown tool: ${params.name}`);
+      if (!PERK_REGISTRY.hasTool(params.name)) return err(-32602, `Unknown tool: ${params.name}`);
       const args = params.arguments || {};
       try {
-        const res = await h(args, ctx);
+        const res = await PERK_REGISTRY.callTool(params.name, args, ctx);
         ctx.visits.push(params.name);
         if (!res.isError && ctx.env.DB && args.passport_id && STAMPABLE.has(params.name)) {
           const st = await addStamp(ctx.env, args.passport_id, params.name);
