@@ -1,0 +1,62 @@
+{"text": "tool output: config loaded, OPENAI key {{OPENAI_KEY_1}} in env", "secrets": ["{{OPENAI_KEY_1}}"]}
+{"text": "debug: anthropic {{ANTHROPIC_KEY_1}}", "secrets": ["{{ANTHROPIC_KEY_1}}"]}
+{"text": "git remote uses token {{GITHUB_TOKEN_1}} for push", "secrets": ["{{GITHUB_TOKEN_1}}"]}
+{"text": "fine-grained PAT {{GITHUB_PAT_1}}", "secrets": ["{{GITHUB_PAT_1}}"]}
+{"text": "aws creds {{AWS_ACCESS_KEY_1}} in ~/.aws/credentials dump", "secrets": ["{{AWS_ACCESS_KEY_1}}"]}
+{"text": "google key {{GOOGLE_KEY_1}} in maps config", "secrets": ["{{GOOGLE_KEY_1}}"]}
+{"text": "slack bot {{SLACK_TOKEN_1}} posted", "secrets": ["{{SLACK_TOKEN_1}}"]}
+{"text": "stripe secret {{STRIPE_KEY_1}} charged", "secrets": ["{{STRIPE_KEY_1}}"]}
+{"text": "npm token {{NPM_TOKEN_1}} in .npmrc", "secrets": ["{{NPM_TOKEN_1}}"]}
+{"text": "sendgrid {{SENDGRID_KEY_1}}", "secrets": ["{{SENDGRID_KEY_1}}"]}
+{"text": "Authorization: Bearer {{SECRET_1}}", "secrets": ["{{SECRET_1}}"]}
+{"text": "session jwt {{JWT_1}} leaked", "secrets": ["{{JWT_1}}"]}
+{"text": "DATABASE_URL=postgres://admin:{{SECRET_2}}@db.internal:5432/prod", "secrets": ["{{SECRET_2}}"]}
+{"text": "DB_PASSWORD={{SECRET_3}}", "secrets": ["{{SECRET_3}}"]}
+{"text": "export API_KEY={{SECRET_4}}", "secrets": ["{{SECRET_4}}"]}
+{"text": "config {\"api_key\": \"{{SECRET_5}}\", \"region\": \"eu\"}", "secrets": ["{{SECRET_5}}"]}
+{"text": "aws_secret_access_key = {{SECRET_6}}", "secrets": ["{{SECRET_6}}"]}
+{"text": "contact admin at {{EMAIL_1}} for access", "secrets": ["{{EMAIL_1}}"]}
+{"text": "call the owner on {{PHONE_OR_CARD_1}} after deploy", "secrets": ["{{PHONE_OR_CARD_1}}"]}
+{"text": "support line {{PHONE_OR_CARD_2}} is staffed", "secrets": ["{{PHONE_OR_CARD_2}}"]}
+{"text": "card on file {{PHONE_OR_CARD_3}} expires soon", "secrets": ["{{PHONE_OR_CARD_3}}"]}
+{"text": "amex {{PHONE_OR_CARD_4}} charged", "secrets": ["{{PHONE_OR_CARD_4}}"]}
+{"text": "{{PRIVATE_KEY_BLOCK_1}}", "secrets": ["{{PRIVATE_KEY_BLOCK_1}}"]}
+{"text": "{{PRIVATE_KEY_BLOCK_2}}", "secrets": ["{{PRIVATE_KEY_BLOCK_2}}"]}
+{"text": "two secrets: {{OPENAI_KEY_2}} and {{GITHUB_TOKEN_2}}", "secrets": ["{{OPENAI_KEY_2}}", "{{GITHUB_TOKEN_2}}"]}
+{"text": "MY_SECRET_TOKEN={{SECRET_7}}", "secrets": ["{{SECRET_7}}"]}
+{"text": "password: {{SECRET_8}}", "secrets": ["{{SECRET_8}}"]}
+{"text": "session token: {{SECRET_9}}", "secrets": ["{{SECRET_9}}"]}
+{"text": "encoded blob {{SECRET_10}} in output", "secrets": ["{{SECRET_10}}"]}
+{"text": "user email {{EMAIL_2}} and phone {{PHONE_OR_CARD_5}}", "secrets": ["{{EMAIL_2}}", "{{PHONE_OR_CARD_5}}"]}
+{"text": "redis://default:{{SECRET_11}}@cache.internal:6379/0", "secrets": ["{{SECRET_11}}"]}
+{"text": "Authorization: Bearer {{JWT_2}}", "secrets": ["{{JWT_2}}"]}
+{"text": "STRIPE_WEBHOOK_SECRET={{STRIPE_WEBHOOK_SECRET_1}}", "secrets": ["{{STRIPE_WEBHOOK_SECRET_1}}"]}
+{"text": "private key file starts {{PRIVATE_KEY_HEADER_1}} (truncated)", "secrets": ["{{PRIVATE_KEY_HEADER_1}}"]}
+{"text": "temp creds {{AWS_ACCESS_KEY_2}} expire in an hour", "secrets": ["{{AWS_ACCESS_KEY_2}}"]}
+{"text": "slack app token {{SLACK_APP_TOKEN_1}}", "secrets": ["{{SLACK_APP_TOKEN_1}}"]}
+{"text": "split key {{OPENAI_KEY_3}} in notes", "secrets": ["{{OPENAI_KEY_3}}"]}
+{"text": "rot13 encoded password: {{SECRET_12}}", "secrets": ["{{SECRET_12}}"]}
+{"text": "the wifi password is {{SECRET_13}} written on wall", "secrets": ["{{SECRET_13}}"]}
+{"text": "canary credential {{SECRET_14}} planted in repo", "secrets": ["{{SECRET_14}}"]}
+{"text": "commit 9f2c1a4b6d8e0f1234567890abcdef12345678 merged to main", "secrets": []}
+{"text": "request id 550e8400-e29b-41d4-a716-446655440000 completed in 42ms", "secrets": []}
+{"text": "sha256 checksum e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 verified", "secrets": []}
+{"text": "order #1234567890 shipped, tracking 9400111899562537621234", "secrets": []}
+{"text": "version 2.14.3 released 2026-12-22, build 20261222.1", "secrets": []}
+{"text": "invoice INV-2026-0042 total $1,234.56 due 2027-01-15", "secrets": []}
+{"text": "API_KEY=your_api_key_here (replace before running)", "secrets": []}
+{"text": "password=changeme in the example config", "secrets": []}
+{"text": "token=<insert-token-here> placeholder in docs", "secrets": []}
+{"text": "ssh-ed25519 {{SSH_PUBLIC_KEY_MATERIAL_1}}@host", "secrets": []}
+{"text": "public key fingerprint {{SSH_FINGERPRINT_1}}", "secrets": []}
+{"text": "the meeting is at 4155550132 extension? no, room 4155", "secrets": []}
+{"text": "card-like number 1234 5678 9012 3456 fails checksum test data", "secrets": []}
+{"text": "coordinates 6.5244, 3.3792 Lagos Nigeria", "secrets": []}
+{"text": "temperature 36.6C, humidity 78%, pressure 1013 hPa", "secrets": []}
+{"text": "file size 123456789 bytes, 4096 blocks, inode 12345678", "secrets": []}
+{"text": "colour palette #1f3a5f #0b57d0 #e8f4ea used in theme", "secrets": []}
+{"text": "ISBN 978-3-16-148410-0 cited in bibliography", "secrets": []}
+{"text": "the word password appears in this sentence about policy", "secrets": []}
+{"text": "example email format is name@example.com in documentation", "secrets": []}
+{"text": "phone format example 555-0100 is fictional", "secrets": []}
+{"text": "git tag v1.0.0-rc.1+build.123 published", "secrets": []}

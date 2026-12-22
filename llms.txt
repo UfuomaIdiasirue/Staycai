@@ -36,6 +36,7 @@
 - https://staycai.lifestyle/free-mcp-server.html
 - https://staycai.lifestyle/mcp-tools-for-claude.html
 - https://staycai.lifestyle/ai-agent-tools.html
+- https://staycai.lifestyle/checkpoint.html (Staycai Checkpoint: local-first MCP safety tool — secret scrubbing, tool pinning, hidden-instruction scanning; source in checkpoint/)
 - https://staycai.lifestyle/privacy.html
 
 ## House rules

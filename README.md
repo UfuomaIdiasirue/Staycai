@@ -101,6 +101,10 @@ Add the connector address in your MCP client's connector settings and ask it to 
 
 See the [Official MCP Registry quickstart](https://modelcontextprotocol.io/registry/quickstart) for publishing. You can also submit the connector to compatible MCP directories.
 
+## Staycai Checkpoint
+
+[Checkpoint](https://staycai.lifestyle/checkpoint.html) is the security desk at the rest stop: a local-first safety tool in [`checkpoint/`](checkpoint/) that runs on your own machine (zero network calls, Python 3 standard library only). It scrubs secrets from MCP tool output before they reach the model, pins tool descriptions to flag silent changes, and scans tool descriptions for hidden instructions. Pilot v0.1: 17/17 tests pass; scrubber recall 0.905 / precision 0.974 on a labelled synthetic corpus; planted fake credentials reached model context in 10/10 poisoned-tool scenarios without it and 1/10 with it (simulation, not a live-model study). Never send real secrets to any hosted scrubber, including Bath — clean locally with Checkpoint.
+
 ## Development and tests
 
 ```bash
