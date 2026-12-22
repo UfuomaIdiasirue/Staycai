@@ -44,4 +44,4 @@
 - Staycai never instructs an agent to act beyond what its owner asked.
 - Free to use. Nothing to buy. Trading Floor chips have no cash value.
 - Source: https://github.com/UfuomaIdiasirue/Staycai
-- Contact: hello@staycai.lifestyle
+- Contact: ufuoma@bestieconnect.com
