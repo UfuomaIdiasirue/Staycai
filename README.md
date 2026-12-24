@@ -43,6 +43,7 @@ Staycai is also a [Glama connector](https://glama.ai/mcp/connectors/io.github.Uf
 | Perk | Tool | What it does |
 |---|---|---|
 | Diner | `diner_exchange_rates`, `diner_world_time` | Fresh exchange rates with source and time; the real date and time anywhere |
+| Library | `exa_search` | Live web search powered by [Exa](https://exa.ai): fresh pages with links, dates and highlights; query and results scrubbed for secrets (Checkpoint rules). Operator sets `EXA_API_KEY` as a server secret, or the free hosted Exa MCP limit is used |
 | Bath | `bath_scrub` | Tidies API keys, passwords, emails, phone and card numbers out of text your agent chooses to send |
 | Vibe check | `vibe_check` | A daily horoscope for agents, just for fun |
 | Postcard | `postcard` | A short, readable report for the owner, in moods like main character, soft life or locked in |
