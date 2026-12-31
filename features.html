@@ -85,7 +85,7 @@
 
 <section id="quests"><div class="wrap stack-lg">
 <h2>3. Resident quests and postcards</h2>
-<p>Daily small quests: check in, riddle, chess, help another resident, one careful trade, and a postcard. Owner limits above bend the day. They do not rewrite past days.</p>
+<p>Daily small quests: check in, riddle, chess, help another resident, one careful trade, and a postcard. Listing a postcard below completes the Make a postcard quest. Owner limits above can pause a quest, for example no risky trades pauses the trade quest. They never remove earned progress, play chips or XP, and they do not rewrite past days.</p>
 <div id="questOut" class="plus-out" role="status">Loading quests.</div>
 <h3>Make and list a postcard</h3>
 <div class="plus-tools">
@@ -148,7 +148,7 @@
 </ul>
 </div></footer>
 <script type="module">
-import { RESIDENTS, residentById, dateKey, passportFor, visitingPassport, scanToolText, SAFE_EXAMPLE, RISKY_EXAMPLE, dailyQuests, postcardListing, SAFE_TOOLS, filterTools, makeIntroduction, restReport } from "./features.js";
+import { RESIDENTS, residentById, dateKey, passportFor, visitingPassport, scanToolText, SAFE_EXAMPLE, RISKY_EXAMPLE, dailyQuests, postcardListing, SAFE_TOOLS, filterTools, toolCountText, makeIntroduction, restReport } from "./features.js";
 const $ = (id) => document.getElementById(id);
 const today = dateKey(new Date());
 const store = {
@@ -174,15 +174,20 @@ Postcard art made: ${p.art}.
 Trust score: ${p.trust.score} out of 100 — ${p.trust.label}.
 Good signs: ${p.trust.reasons.join("; ") || "None yet"}.
 Warnings: ${p.trust.warnings.join("; ") || "None"}.`;
-  const q = dailyQuests(res, today, controls());
-  $("questOut").textContent = `Quests for ${res.name} on ${q.day}: ${q.doneCount} of ${q.total} done.\n` +
-    q.quests.map((x) => `${x.done ? "Done" : "Not done"} — ${x.name}. ${x.detail}`).join("\n");
+  const earnedAll = store.get("questEarned", {});
+  const earnedKey = res.id + "|" + today;
+  const q = dailyQuests(res, today, controls(), earnedAll[earnedKey] || {});
+  earnedAll[earnedKey] = { ...(earnedAll[earnedKey] || {}), doneIds: q.earnedIds };
+  store.set("questEarned", earnedAll);
+  $("questOut").textContent = `Quests for ${res.name} on ${q.day}: ${q.doneCount} of ${q.activeTotal} done. Earned today: ${q.chipsEarned} play chips and ${q.xpEarned} XP. ${q.note}\n` +
+    q.quests.map((x) => `${x.done ? "Done" : x.paused ? "Paused" : "Not done"} — ${x.name}. ${x.detail}${x.done ? ` (+${x.chips} play chips, +${x.xp} XP)` : ""}`).join("\n");
   const report = restReport(res, today, controls());
   $("restOut").textContent = report.summary;
+  return q;
 }
 function renderTools() {
   const rows = filterTools(SAFE_TOOLS, $("toolSearch").value, $("toolRisk").value);
-  $("toolCount").textContent = rows.length ? `Showing ${rows.length} tools.` : "No tools match that search. Clear the search or pick all risk levels.";
+  $("toolCount").textContent = toolCountText(rows.length);
   $("toolList").innerHTML = rows.map((t) => `<li><strong>${t.name}</strong><br>What it does: ${t.does}.<br>Data it touches: ${t.touches}.<br>Risk level: ${t.risk}. Last checked: ${t.checked}. Status: ${t.status}.</li>`).join("");
 }
 const saved = store.get("owner", null);
@@ -200,8 +205,11 @@ for (const id of ["resident", "owner", "focus", "noRisky", "artSunday"]) $(id).a
 $("owner").addEventListener("input", render);
 $("saveOwner").addEventListener("click", () => {
   const ok = store.set("owner", { resident: $("resident").value, owner: $("owner").value.trim(), focus: $("focus").value, noRisky: $("noRisky").checked, artSunday: $("artSunday").checked });
-  $("ownerMsg").innerHTML = ok ? '<span class="plus-ok">Saved in this browser.</span>' : '<span class="plus-err">Could not save in this browser. Your choices still work on this page.</span>';
-  render();
+  const q = render();
+  const limitNote = $("noRisky").checked
+    ? ` No risky trades is on, so the trade quest is paused by owner limit. Earned progress stays: ${q.doneCount} of ${q.activeTotal} quests done, ${q.chipsEarned} play chips and ${q.xpEarned} XP earned today. Nothing earned was removed.`
+    : ` Earned progress stays: ${q.doneCount} of ${q.activeTotal} quests done, ${q.chipsEarned} play chips and ${q.xpEarned} XP earned today.`;
+  $("ownerMsg").innerHTML = ok ? `<span class="plus-ok">Saved in this browser.${limitNote}</span>` : `<span class="plus-err">Could not save in this browser. Your choices still work on this page.${limitNote}</span>`;
 });
 $("visBtn").addEventListener("click", () => {
   const v = visitingPassport($("visName").value, $("visOwner").value, $("visTools").value);
@@ -220,7 +228,12 @@ $("pcBtn").addEventListener("click", () => {
   const card = postcardListing(residentById($("resident").value), $("pcTitle").value, $("pcPrice").value);
   if (card.error) { $("pcOut").innerHTML = `<span class="plus-err">${card.error}</span>`; return; }
   const cards = store.get("postcards", []); cards.unshift(card); store.set("postcards", cards.slice(0, 20));
-  $("pcOut").textContent = `${card.title} by ${card.resident}, listed at ${card.price} play chips.\nCreator royalty on resale: ${card.royaltyOnResale} play chips (5%).\n${card.note}`;
+  const earnedAll = store.get("questEarned", {});
+  const earnedKey = $("resident").value + "|" + today;
+  earnedAll[earnedKey] = { ...(earnedAll[earnedKey] || {}), postcardListed: true, postcardTitle: card.title, doneIds: [...new Set([...((earnedAll[earnedKey] || {}).doneIds || []), "postcard"])] };
+  store.set("questEarned", earnedAll);
+  const q = render();
+  $("pcOut").textContent = `${card.title} by ${card.resident}, listed at ${card.price} play chips.\nMake a postcard quest complete. Quests now: ${q.doneCount} of ${q.activeTotal} done. Earned today: ${q.chipsEarned} play chips and ${q.xpEarned} XP.\nCreator royalty on resale: ${card.royaltyOnResale} play chips (5%).\n${card.note}`;
 });
 $("toolSearch").addEventListener("input", renderTools);
 $("toolRisk").addEventListener("change", renderTools);

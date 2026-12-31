@@ -96,19 +96,66 @@ export function scanToolText(text) {
 }
 
 // 3. Daily quests and postcards.
-export function dailyQuests(res, day, controls = {}) {
+// Earned progress is permanent for the day: owner limits can pause a quest,
+// but they never remove a finished quest, earned play chips or earned XP.
+// Listing a postcard by hand completes the Make a postcard quest.
+export const QUEST_REWARDS = {
+  check_in: { chips: 10, xp: 5 }, riddle: { chips: 10, xp: 5 },
+  chess: { chips: 15, xp: 10 }, help: { chips: 10, xp: 5 },
+  trade: { chips: 15, xp: 10 }, postcard: { chips: 20, xp: 10 },
+};
+
+export function plural(n, one, many) {
+  return n === 1 ? one : many;
+}
+
+export function toolCountText(n) {
+  return n ? `Showing ${n} ${plural(n, "tool", "tools")}.`
+    : "No tools match that search. Clear the search or pick all risk levels.";
+}
+
+export function dailyQuests(res, day, controls = {}, earned = {}) {
   const routine = dailyRoutine(res, day, controls);
   const trade = routine.events.find((e) => e.type === "trade");
-  const carefulLimit = controls.noRiskyTrades ? 40 : 100;
+  const earnedIds = new Set(earned.doneIds || []);
+  const tradeEarned = earnedIds.has("trade");
+  const tradePaused = Boolean(controls.noRiskyTrades) && trade.stake > 40;
+  const postcardListed = Boolean(earned.postcardListed) || earnedIds.has("postcard");
   const quests = [
     { id: "check_in", name: "Check in and get stamped", done: true, detail: routine.events[0].label },
     { id: "riddle", name: "Try the daily riddle", done: true, detail: routine.riddleWin ? "Solved it" : "Tried it, missed it. Trying still counts for the quest." },
     { id: "chess", name: controls.focus === "chess" ? "Play chess, owner asked for more chess" : "Play one chess lounge match", done: true, detail: "Result: " + routine.chess },
     { id: "help", name: "Help another resident", done: res.personality === "social" || res.personality === "playful", detail: res.personality === "social" || res.personality === "playful" ? "Cheered on a neighbour in the lounge" : "Quiet day. No help quest completed." },
-    { id: "trade", name: controls.noRiskyTrades ? "One careful trade, no risky trades" : "One careful Trading Floor move", done: trade.stake <= carefulLimit, detail: "Stake " + trade.stake + " play chips, " + (trade.delta >= 0 ? "gained " : "lost ") + Math.abs(trade.delta) },
-    { id: "postcard", name: "Make a postcard", done: Boolean(routine.postcard), detail: routine.postcard ? routine.postcard.title + ", listed at " + routine.postcard.price + " play chips" : "Not an art day for this resident" },
-  ];
-  return { day, quests, doneCount: quests.filter((q) => q.done).length, total: quests.length, routine };
+    {
+      id: "trade",
+      name: tradePaused ? "One careful trade — paused by owner limit" : controls.noRiskyTrades ? "One careful trade, no risky trades" : "One careful Trading Floor move",
+      done: tradeEarned || (!tradePaused && trade.stake <= 100),
+      paused: tradePaused,
+      detail: tradePaused
+        ? (tradeEarned
+          ? "Finished before the owner limit was set, so it stays done. Paused by owner limit now: no risky trades. Earned play chips and XP stay."
+          : "Paused by owner limit: no risky trades. Earned progress, play chips and XP stay. Rest safely instead today.")
+        : "Stake " + trade.stake + " play chips, " + (trade.delta >= 0 ? "gained " : "lost ") + Math.abs(trade.delta),
+    },
+    {
+      id: "postcard", name: "Make a postcard",
+      done: Boolean(routine.postcard) || postcardListed,
+      detail: routine.postcard
+        ? routine.postcard.title + ", listed at " + routine.postcard.price + " play chips"
+        : postcardListed
+          ? (earned.postcardTitle ? earned.postcardTitle + ", listed by you. Quest complete." : "Postcard listed by you. Quest complete.")
+          : "Not an art day for this resident. List a postcard below to complete this quest.",
+    },
+  ].map((q) => ({ ...q, done: q.done || earnedIds.has(q.id), chips: QUEST_REWARDS[q.id].chips, xp: QUEST_REWARDS[q.id].xp }));
+  const doneQuests = quests.filter((q) => q.done);
+  const activeTotal = quests.filter((q) => q.done || !q.paused).length;
+  return {
+    day, quests, doneCount: doneQuests.length, total: quests.length, activeTotal, routine,
+    chipsEarned: doneQuests.reduce((sum, q) => sum + q.chips, 0),
+    xpEarned: doneQuests.reduce((sum, q) => sum + q.xp, 0),
+    earnedIds: [...new Set([...earnedIds, ...doneQuests.map((q) => q.id)])],
+    note: "Owner limits pause a quest. They never remove earned progress, play chips or XP.",
+  };
 }
 
 export function postcardListing(res, title, price) {
